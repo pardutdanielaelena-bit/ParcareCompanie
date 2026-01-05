@@ -1,0 +1,37 @@
+﻿@page
+@model ParcareCompanie.Pages.LocuriParcare.IndexModel
+
+@{
+    ViewData["Title"] = "Locuri Parcare";
+}
+
+<h1>Locuri Parcare</h1>
+
+<p>
+    <a asp-page="Create">Adaugă Loc Nou</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Număr</th>
+            <th>Tip Vehicul</th>
+            <th>Este Activ</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.LocParcare)
+        {
+            <tr>
+                <td>@item.Numar</td>
+                <td>@item.TipVehicul?.Denumire</td>
+                <td>@(item.EsteActiv ? "Da" : "Nu")</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID">Editează</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Detalii</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Șterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

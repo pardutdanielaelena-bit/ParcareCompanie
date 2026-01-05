@@ -1,0 +1,27 @@
+﻿@page
+@model ParcareCompanie.Pages.Rezervari.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalii Rezervare";
+}
+
+<h1>Detalii Rezervare</h1>
+
+<div>
+    <h4>Rezervare</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Data Rezervare</dt>
+        <dd class="col-sm-9">@Model.Rezervare.DataRezervare.ToString("dd.MM.yyyy")</dd>
+        <dt class="col-sm-3">Loc Parcare</dt>
+        <dd class="col-sm-9">Loc @Model.Rezervare.LocParcare?.Numar</dd>
+        <dt class="col-sm-3">Tip Vehicul</dt>
+        <dd class="col-sm-9">@Model.Rezervare.LocParcare?.TipVehicul?.Denumire</dd>
+        <dt class="col-sm-3">Program</dt>
+        <dd class="col-sm-9">09:00 - 17:00</dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Delete" asp-route-id="@Model.Rezervare.ID">Anulează Rezervarea</a> |
+    <a asp-page="./Index">Înapoi la rezervările mele</a>
+</div>

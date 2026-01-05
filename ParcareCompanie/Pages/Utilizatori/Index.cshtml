@@ -1,0 +1,41 @@
+﻿@page
+@model ParcareCompanie.Pages.Utilizatori.IndexModel
+
+@{
+    ViewData["Title"] = "Utilizatori";
+}
+
+<h1>Utilizatori</h1>
+
+<p>
+    <a asp-page="Create">Adaugă Utilizator Nou</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Prenume</th>
+            <th>Email</th>
+            <th>Nr. Înmatriculare</th>
+            <th>Tip Vehicul</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Utilizatori)
+        {
+            <tr>
+                <td>@item.Nume</td>
+                <td>@item.Prenume</td>
+                <td>@item.Email</td>
+                <td>@item.NrInmatriculare</td>
+                <td>@item.TipVehicul?.Denumire</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Editează</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Detalii</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Șterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

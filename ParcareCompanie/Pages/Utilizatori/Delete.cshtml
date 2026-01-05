@@ -1,0 +1,32 @@
+﻿@page
+@model ParcareCompanie.Pages.Utilizatori.DeleteModel
+
+@{
+    ViewData["Title"] = "Șterge Utilizator";
+}
+
+<h1>Șterge Utilizator</h1>
+
+<h3>Ești sigur că vrei să ștergi acest utilizator?</h3>
+<div>
+    <h4>Utilizator</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Nume</dt>
+        <dd class="col-sm-10">@Model.Utilizator.Nume</dd>
+        <dt class="col-sm-2">Prenume</dt>
+        <dd class="col-sm-10">@Model.Utilizator.Prenume</dd>
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.Utilizator.Email</dd>
+        <dt class="col-sm-2">Nr. Înmatriculare</dt>
+        <dd class="col-sm-10">@Model.Utilizator.NrInmatriculare</dd>
+        <dt class="col-sm-2">Tip Vehicul</dt>
+        <dd class="col-sm-10">@Model.Utilizator.TipVehicul?.Denumire</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Utilizator.Id" />
+        <input type="submit" value="Șterge" class="btn btn-danger" /> |
+        <a asp-page="./Index">Înapoi la listă</a>
+    </form>
+</div>

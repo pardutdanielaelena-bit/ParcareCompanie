@@ -1,0 +1,25 @@
+﻿@page
+@model ParcareCompanie.Pages.LocuriParcare.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalii Loc Parcare";
+}
+
+<h1>Detalii Loc Parcare</h1>
+
+<div>
+    <h4>LocParcare</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Număr</dt>
+        <dd class="col-sm-10">@Model.LocParcare.Numar</dd>
+        <dt class="col-sm-2">Tip Vehicul</dt>
+        <dd class="col-sm-10">@Model.LocParcare.TipVehicul?.Denumire</dd>
+        <dt class="col-sm-2">Este Activ</dt>
+        <dd class="col-sm-10">@(Model.LocParcare.EsteActiv ? "Da" : "Nu")</dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.LocParcare.ID">Editează</a> |
+    <a asp-page="./Index">Înapoi la listă</a>
+</div>

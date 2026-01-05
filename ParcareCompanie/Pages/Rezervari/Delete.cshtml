@@ -1,0 +1,28 @@
+﻿@page
+@model ParcareCompanie.Pages.Rezervari.DeleteModel
+
+@{
+    ViewData["Title"] = "Anulează Rezervare";
+}
+
+<h1>Anulează Rezervare</h1>
+
+<h3>Ești sigur că vrei să anulezi această rezervare?</h3>
+<div>
+    <h4>Rezervare</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Data Rezervare</dt>
+        <dd class="col-sm-9">@Model.Rezervare.DataRezervare.ToString("dd.MM.yyyy")</dd>
+        <dt class="col-sm-3">Loc Parcare</dt>
+        <dd class="col-sm-9">Loc @Model.Rezervare.LocParcare?.Numar</dd>
+        <dt class="col-sm-3">Tip Vehicul</dt>
+        <dd class="col-sm-9">@Model.Rezervare.LocParcare?.TipVehicul?.Denumire</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Rezervare.ID" />
+        <input type="submit" value="Anulează Rezervarea" class="btn btn-danger" /> |
+        <a asp-page="./Index">Înapoi</a>
+    </form>
+</div>

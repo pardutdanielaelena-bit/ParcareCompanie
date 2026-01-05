@@ -1,0 +1,61 @@
+﻿@page
+@model ParcareCompanie.Pages.Utilizatori.CreateModel
+
+@{
+    ViewData["Title"] = "Adaugă Utilizator";
+}
+
+<h1>Adaugă Utilizator</h1>
+
+<h4>Utilizator</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Input.Nume" class="control-label"></label>
+                <input asp-for="Input.Nume" class="form-control" />
+                <span asp-validation-for="Input.Nume" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Prenume" class="control-label"></label>
+                <input asp-for="Input.Prenume" class="form-control" />
+                <span asp-validation-for="Input.Prenume" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Email" class="control-label"></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Password" class="control-label"></label>
+                <input asp-for="Input.Password" class="form-control" type="password" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.NrInmatriculare" class="control-label"></label>
+                <input asp-for="Input.NrInmatriculare" class="form-control" />
+                <span asp-validation-for="Input.NrInmatriculare" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.TipVehiculID" class="control-label"></label>
+                <select asp-for="Input.TipVehiculID" class="form-control" asp-items="ViewBag.TipVehiculID">
+                    <option value="">-- Selectează Tip --</option>
+                </select>
+                <span asp-validation-for="Input.TipVehiculID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Salvează" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Înapoi la listă</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,26 @@
+﻿@page
+@model ParcareCompanie.Pages.TipVehicule.DeleteModel
+
+@{
+    ViewData["Title"] = "Șterge Tip Vehicul";
+}
+
+<h1>Șterge Tip Vehicul</h1>
+
+<h3>Ești sigur că vrei să ștergi acest tip?</h3>
+<div>
+    <h4>TipVehicul</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Denumire</dt>
+        <dd class="col-sm-10">@Model.TipVehicul.Denumire</dd>
+        <dt class="col-sm-2">Descriere</dt>
+        <dd class="col-sm-10">@Model.TipVehicul.Descriere</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="TipVehicul.ID" />
+        <input type="submit" value="Șterge" class="btn btn-danger" /> |
+        <a asp-page="./Index">Înapoi la listă</a>
+    </form>
+</div>

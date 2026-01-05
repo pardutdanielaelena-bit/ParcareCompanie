@@ -1,0 +1,41 @@
+﻿@page
+@model ParcareCompanie.Pages.TipVehicule.CreateModel
+
+@{
+    ViewData["Title"] = "Adaugă Tip Vehicul";
+}
+
+<h1>Adaugă Tip Vehicul</h1>
+
+<h4>TipVehicul</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="TipVehicul.Denumire" class="control-label"></label>
+                <input asp-for="TipVehicul.Denumire" class="form-control" />
+                <span asp-validation-for="TipVehicul.Denumire" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipVehicul.Descriere" class="control-label"></label>
+                <input asp-for="TipVehicul.Descriere" class="form-control" />
+                <span asp-validation-for="TipVehicul.Descriere" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Salvează" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Înapoi la listă</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

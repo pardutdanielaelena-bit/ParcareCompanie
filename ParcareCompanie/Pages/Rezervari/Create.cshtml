@@ -1,0 +1,57 @@
+﻿@page
+@model ParcareCompanie.Pages.Rezervari.CreateModel
+
+@{
+    ViewData["Title"] = "Rezervă Loc";
+}
+
+<h1>Rezervă Loc de Parcare</h1>
+
+<h4>Program: 09:00 - 17:00</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="DataRezervare" class="control-label"></label>
+                <input asp-for="DataRezervare" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="DataRezervare" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label">Tipul tău de vehicul</label>
+                <input class="form-control" value="@Model.TipVehiculUtilizator" readonly />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LocParcareID" class="control-label">Loc Parcare Disponibil</label>
+                <select asp-for="LocParcareID" class="form-control" asp-items="ViewBag.LocuriDisponibile">
+                    <option value="">-- Selectează Loc --</option>
+                </select>
+                <span asp-validation-for="LocParcareID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Rezervă" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Înapoi la rezervările mele</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.getElementById('DataRezervare').addEventListener('change', function() {
+            this.form.submit();
+        });
+    </script>
+}

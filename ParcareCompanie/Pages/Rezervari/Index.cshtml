@@ -1,0 +1,60 @@
+﻿@page
+@model ParcareCompanie.Pages.Rezervari.IndexModel
+
+@{
+    ViewData["Title"] = User.IsInRole("Admin") ? "Toate Rezervările" : "Rezervările Mele";
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <h1>Administrare Rezervări (Toți Utilizatorii)</h1>
+}
+else
+{
+    <h1>Rezervările Mele</h1>
+}
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Rezervă Loc Nou</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Data Rezervare</th>
+            <th>Loc Parcare</th>
+            <th>Tip Vehicul</th>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Utilizator</th>
+            }
+
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Rezervari)
+        {
+            <tr>
+                <td>@item.DataRezervare.ToString("dd.MM.yyyy")</td>
+                <td>Loc @item.LocParcare?.Numar</td>
+                <td>@item.LocParcare?.TipVehicul?.Denumire</td>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <span class="badge bg-info text-dark">
+                            @item.Utilizator?.UserName
+                        </span>
+                    </td>
+                }
+
+                <td>
+                    <a asp-page="./Details" asp-route-id="@item.ID">Detalii</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Anulează</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
